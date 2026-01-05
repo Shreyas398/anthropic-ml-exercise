@@ -1,0 +1,67 @@
+# Configuration for Sentiment Analysis with Attention Visualization
+
+# Model Configuration
+model:
+  type: "custom_transformer"  # Options: custom_transformer, pretrained_bert
+  hidden_dim: 256
+  num_layers: 4
+  num_heads: 8
+  dropout: 0.1
+  max_seq_length: 512
+  vocab_size: 30000
+  num_classes: 2
+  feedforward_dim: 1024
+  
+# Training Configuration
+training:
+  batch_size: 32
+  learning_rate: 0.0001
+  num_epochs: 20
+  warmup_steps: 500
+  gradient_clip: 1.0
+  early_stopping_patience: 3
+  label_smoothing: 0.1
+  weight_decay: 0.01
+  
+# Data Configuration
+data:
+  dataset_name: "imdb"  # Options: imdb, sst2
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  max_length: 512
+  use_augmentation: true
+  
+# Regularization
+regularization:
+  use_dropout: true
+  use_layer_norm: true
+  use_gradient_clip: true
+  
+# Logging and Checkpointing
+logging:
+  log_dir: "./logs"
+  checkpoint_dir: "./checkpoints"
+  save_every: 1
+  log_every: 100
+  use_tensorboard: true
+  
+# Evaluation
+evaluation:
+  metrics: ["accuracy", "precision", "recall", "f1"]
+  visualize_attention: true
+  num_visualization_samples: 10
+  
+# Ablation Study
+ablation:
+  run_ablation: true
+  variants:
+    - name: "baseline"
+      description: "Full model with all features"
+    - name: "no_dropout"
+      dropout: 0.0
+    - name: "fewer_layers"
+      num_layers: 2
+    - name: "smaller_hidden"
+      hidden_dim: 128
+
