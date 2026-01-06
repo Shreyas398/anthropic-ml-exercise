@@ -74,6 +74,8 @@ visualizations/
 *.png
 *.jpg
 *.pdf
+!part2_research_analysis/*.pdf
+
 
 # Except example images
 !docs/*.png
